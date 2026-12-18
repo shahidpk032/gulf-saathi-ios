@@ -1,0 +1,9 @@
+// Shared build settings for Gulf Saathi iOS.
+GS_DEVELOPMENT_TEAM = J35LR8WZ6W
+
+// Official Google TEST AdMob IDs for TestFlight testing.
+// Swap to live Gulf Saathi iOS AdMob IDs (pub-7031239607366443) before App Store public release.
+ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511
+ADMOB_BANNER_UNIT_ID = ca-app-pub-3940256099942544/2934735716
+
+#include? "Local.xcconfig"

@@ -1,0 +1,73 @@
+# XcodeGen spec for Gulf Saathi iOS (matches Android v1.0.9)
+name: GulfSaathi
+options:
+  bundleIdPrefix: com.ironaxis
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.9"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    majorVersion: 13.0.0
+  GoogleUserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+    majorVersion: 3.0.0
+targets:
+  GulfSaathi:
+    type: application
+    platform: iOS
+    scheme:
+      testTargets:
+        - GulfSaathiTests
+    sources:
+      - path: GulfSaathi
+        excludes:
+          - "App/Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ironaxis.gulfsaathi
+        PRODUCT_NAME: GulfSaathi
+        INFOPLIST_FILE: GulfSaathi/App/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(GS_DEVELOPMENT_TEAM)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        OTHER_LDFLAGS: $(inherited) -ObjC
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "GulfSaathi AppStore"
+    dependencies:
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+        product: GoogleUserMessagingPlatform
+  GulfSaathiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GulfSaathiTests
+    dependencies:
+      - target: GulfSaathi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ironaxis.gulfsaathi.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(GS_DEVELOPMENT_TEAM)

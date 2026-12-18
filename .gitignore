@@ -1,0 +1,9 @@
+.DS_Store
+*.xcodeproj
+DerivedData/
+DD/
+SourcePackages/
+Config/Local.xcconfig
+*.ipa
+*.xcarchive
+*.log
